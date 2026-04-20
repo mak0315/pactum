@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Pactum Escrow</title>
+  <meta name="description" content="The story behind Pactum Escrow — Pakistan's first dedicated escrow platform. Meet founder Muhammad Ayan Khan." />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* About-page specific additions */
+    .page-hero {
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      padding: 140px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero-canvas {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 70% at 80% 20%, rgba(200,168,75,0.07) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 50% at 10% 80%, rgba(38,198,198,0.05) 0%, transparent 55%);
+    }
+    .page-hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200,168,75,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,168,75,0.03) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(ellipse 80% 80% at 70% 40%, black 0%, transparent 75%);
+    }
+
+    .mission-statement {
+      font-family: var(--font-head);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1.45;
+      font-weight: 400;
+      color: var(--text-1);
+    }
+    .mission-statement strong { color: var(--gold); font-weight: 600; }
+
+    .value-card {
+      background: var(--bg-1);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--r-lg);
+      padding: var(--s4);
+      transition: border-color var(--dur-base), transform var(--dur-base) var(--ease-spring);
+    }
+    .value-card:hover { border-color: var(--gold-border); transform: translateY(-3px); }
+    .value-emoji { font-size: 1.6rem; margin-bottom: 14px; }
+    .value-title { font-weight: 700; font-size: 0.95rem; color: var(--text-1); margin-bottom: 8px; }
+    .value-desc  { font-size: 0.83rem; color: var(--text-3); line-height: 1.6; }
+
+    /* Timeline */
+    .timeline { padding-left: 40px; position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 16px; top: 12px; bottom: 12px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), rgba(200,168,75,0.1));
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 36px;
+      padding-bottom: 0;
+    }
+    .tl-dot {
+      position: absolute;
+      left: -31px; top: 8px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--bg-2);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 12px rgba(200,168,75,0.3);
+    }
+    .tl-era {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .tl-title { font-weight: 600; font-size: 0.95rem; color: var(--text-1); margin-bottom: 5px; }
+    .tl-desc  { font-size: 0.83rem; color: var(--text-3); line-height: 1.55; }
+
+    /* Skill bars */
+    .skill-item { margin-bottom: 18px; }
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      font-size: 0.83rem;
+    }
+    .skill-header span:last-child {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gold);
+    }
+    .skill-bg {
+      height: 3px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+      border-radius: 99px;
+    }
+
+    /* Contact items */
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      background: var(--bg-1);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--r-md);
+      transition: border-color var(--dur-base), transform var(--dur-base) var(--ease-spring);
+    }
+    .contact-item:hover { border-color: var(--gold-border); transform: translateX(4px); }
+    .ci-icon { font-size: 1.2rem; width: 36px; text-align: center; flex-shrink: 0; }
+    .ci-label { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+    .ci-value { font-size: 0.85rem; color: var(--text-1); font-weight: 500; margin-top: 1px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    @media (max-width: 600px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast-success" id="toast">
+  <div class="toast-success-icon">✓</div>
+  <span class="toast-msg">Message sent!</span>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+  <div class="wrap">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Pactum home">
+        <div class="nav-logo-mark" aria-hidden="true">P</div>
+        <span class="nav-logo-text">Pactum</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html#why">Why Pactum</a>
+        <a href="index.html#how">How It Works</a>
+        <a href="index.html#markets">Markets</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="about.html" class="active">About</a>
+      </div>
+      <div class="nav-right">
+        <a href="index.html#waitlist" class="btn btn-primary btn-sm">Join Waitlist</a>
+        <button class="nav-hamburger" id="burger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<nav class="nav-drawer" id="drawer" aria-label="Mobile navigation">
+  <button id="drawerClose" aria-label="Close menu" style="position:absolute;top:22px;right:22px;font-size:1.6rem;color:var(--text-2);line-height:1;background:none;border:none;cursor:pointer;">×</button>
+  <a href="index.html#why">Why Pactum</a>
+  <a href="index.html#how">How It Works</a>
+  <a href="index.html#markets">Markets</a>
+  <a href="index.html#roadmap">Roadmap</a>
+  <a href="about.html" style="color:var(--gold);">About</a>
+  <a href="index.html#waitlist" class="nav-drawer-cta btn btn-primary">Join Waitlist</a>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE HERO
+══════════════════════════════════════════════ -->
+<section class="page-hero" id="top">
+  <div class="page-hero-canvas" aria-hidden="true"></div>
+  <div class="page-hero-grid" aria-hidden="true"></div>
+  <div class="wrap z-1" style="width:100%;">
+    <div style="max-width:680px;">
+      <div class="hero-eyebrow anim-fade-in anim-d1">
+        <div class="hero-eyebrow-dot"></div>
+        <span>About Pactum</span>
+      </div>
+      <h1 class="t-display anim-fade-up anim-d2" style="margin-bottom:24px;">
+        The Story<br><span class="grad-gold">Behind the</span><br>Platform.
+      </h1>
+      <p class="t-body-lg anim-fade-up anim-d3" style="max-width:520px;">
+        Pactum was born from a simple observation: Pakistan's digital economy is exploding, but it's built on a foundation of blind trust. We're changing that — one secured transaction at a time.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ══════════════════════════════════════════════
+     MISSION + VISION
+══════════════════════════════════════════════ -->
+<section class="section" id="mission">
+  <div class="wrap">
+    <div class="grid-2" style="gap:80px;">
+
+      <div class="reveal-left">
+        <div class="sh-eyebrow t-label mb-3">Our Mission</div>
+        <p class="mission-statement">
+          To make <strong>trust</strong> the foundation of every digital transaction in Pakistan — and across South Asia.
+        </p>
+        <div class="pull-quote mt-4">
+          <p>"Pactum" comes from the Latin for <em>agreement</em> — a binding covenant between two parties. That's exactly what we enforce.</p>
+          <cite>— Muhammad Ayan Khan, Founder</cite>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <div class="sh-eyebrow t-label mb-3">Our Vision</div>
+        <p class="t-body-lg" style="margin-bottom:24px;">We envision a Pakistan where:</p>
+        <div class="solution-list">
+          <div class="solution-item">
+            <div class="solution-check" style="background:var(--gold-muted);border-color:var(--gold-border);color:var(--gold);">→</div>
+            <div class="solution-text">Social commerce sellers never lose money to scams — payment is held until delivery confirmed</div>
+          </div>
+          <div class="solution-item">
+            <div class="solution-check" style="background:var(--gold-muted);border-color:var(--gold-border);color:var(--gold);">→</div>
+            <div class="solution-text">Freelancers get paid for every hour of work — milestone escrow protects their time</div>
+          </div>
+          <div class="solution-item">
+            <div class="solution-check" style="background:var(--gold-muted);border-color:var(--gold-border);color:var(--gold);">→</div>
+            <div class="solution-text">Rental and service marketplaces finally exist at scale — powered by Pactum's trust layer</div>
+          </div>
+          <div class="solution-item">
+            <div class="solution-check" style="background:var(--gold-muted);border-color:var(--gold-border);color:var(--gold);">→</div>
+            <div class="solution-text">Pakistan has its own Airbnb, Fiverr, TaskRabbit — because Pactum made it possible</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ══════════════════════════════════════════════
+     FOUNDER DEEP DIVE
+══════════════════════════════════════════════ -->
+<section class="section" id="founder" style="background:var(--bg-1);">
+  <div class="wrap">
+
+    <div class="sh reveal">
+      <div class="sh-eyebrow t-label">Founder</div>
+      <h2 class="t-h1 sh-title">Muhammad Ayan Khan —<br><em class="italic grad-gold">Builder. Creator. Founder.</em></h2>
+    </div>
+
+    <div class="grid-2" style="gap:64px; align-items:flex-start;">
+
+      <!-- Card + Skills -->
+      <div>
+        <div class="founder-block reveal-left" style="margin-bottom:32px;">
+          <div   class="founder-photo">
+            <img src="images/image ceo.jpg" alt="">
+          
+          </div>
+          <div class="founder-body">
+            <div class="founder-name">Muhammad Ayan Khan</div>
+            <span class="founder-role">Founder &amp; CEO · Pactum Escrow</span>
+            <p class="founder-bio">A multidisciplinary creator from Abbottabad, Pakistan — Ayan's journey spans Qatar's security sector to Islamabad's property market to Pakistan's emerging startup ecosystem. Every chapter adds a layer to his understanding of trust, transactions, and what Pakistan needs to build its digital future.</p>
+            <div class="founder-links">
+              <a href="https://mak0315.github.io/MUHAMMAD-AYAN-KHAN-/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Portfolio →</a>
+              <a href="https://pk.linkedin.com/in/muhammad-ayan-khan-72803a338" target="_blank" rel="noopener" class="btn btn-outline btn-sm">LinkedIn</a>
+              <a href="https://www.instagram.com/stupid._soul/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Instagram</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-1">
+          <div class="sh-eyebrow t-label mb-3">Skills &amp; Expertise</div>
+          <div class="skill-item">
+            <div class="skill-header"><span>Entrepreneurship &amp; Startup Building</span><span>90%</span></div>
+            <div class="skill-bg"><div class="skill-fill bar-anim" style="--target-width:90%; width:90%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span>Content Creation &amp; Writing</span><span>88%</span></div>
+            <div class="skill-bg"><div class="skill-fill bar-anim" style="--target-width:88%; width:88%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span>Property Management</span><span>80%</span></div>
+            <div class="skill-bg"><div class="skill-fill bar-anim" style="--target-width:80%; width:80%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span>Web Development &amp; Tech</span><span>75%</span></div>
+            <div class="skill-bg"><div class="skill-fill bar-anim" style="--target-width:75%; width:75%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span>Leadership &amp; Operations</span><span>85%</span></div>
+            <div class="skill-bg"><div class="skill-fill bar-anim" style="--target-width:85%; width:85%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="reveal-right">
+        <div class="sh-eyebrow t-label mb-4">Founder's Journey</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-era">Early Career</div>
+            <div class="tl-title">🏏 Club Cricket Player &amp; Founder, Havelian Kings</div>
+            <div class="tl-desc">Founded Havelian Kings. Learned leadership, teamwork, and how to build something from nothing — values that now drive Pactum.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-era">International Experience</div>
+            <div class="tl-title">🛡️ Security Officer — Doha, Qatar</div>
+            <div class="tl-desc">Worked at Golden Eagle Security (GES) in Qatar. Gained international exposure, discipline, and an understanding of high-stakes trust environments.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-era">Pakistan Real Estate</div>
+            <div class="tl-title">🏠 Airbnb Host &amp; Co-Host, Islamabad</div>
+            <div class="tl-desc">Managing multiple short-term rental properties. Experienced firsthand the impossibility of running a rental marketplace without a trust and payment protection layer. This became the seed of Pactum's vision.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-era">Published Author</div>
+            <div class="tl-title">✍️ "Hope That Never Ends" — Amazon</div>
+            <div class="tl-desc">Debut motivational book published and available on Amazon globally. The same resilience and conviction that drove the book now drives Pactum.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-era">Creator &amp; Photographer</div>
+            <div class="tl-title">📸 15K+ Instagram Following</div>
+            <div class="tl-desc">Photography, content creation, and storytelling across Instagram, YouTube, and TikTok. Building audiences and communities — the same skills used to tell Pactum's story.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="border-color:var(--gold-light);box-shadow:0 0 20px rgba(200,168,75,0.5);"></div>
+            <div class="tl-era">2025 — Present</div>
+            <div class="tl-title">🚀 Founder, Pactum Escrow</div>
+            <div class="tl-desc">Building Pakistan's first dedicated escrow platform — the missing financial trust infrastructure that blocks an entire generation of Pakistani digital businesses from existing at scale.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ══════════════════════════════════════════════
+     VALUES
+══════════════════════════════════════════════ -->
+<section class="section" id="values">
+  <div class="wrap">
+    <div class="sh center reveal">
+      <div class="sh-eyebrow t-label">Our Values</div>
+      <h2 class="t-h1 sh-title" style="margin:0 auto 12px;">What Pactum <em class="italic grad-gold">Stands For.</em></h2>
+    </div>
+    <div class="grid-3">
+      <div class="value-card reveal reveal-delay-1">
+        <div class="value-emoji" aria-hidden="true">🔐</div>
+        <div class="value-title">Trust is Non-Negotiable</div>
+        <div class="value-desc">Every product decision, every design choice, every line of code is tested against a single question: does this make our users more secure?</div>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <div class="value-emoji" aria-hidden="true">⚖️</div>
+        <div class="value-title">Fairness for Both Sides</div>
+        <div class="value-desc">Pactum is never on the buyer's side or the seller's side. We're on the side of the honest transaction. Both parties deserve equal protection.</div>
+      </div>
+      <div class="value-card reveal reveal-delay-3">
+        <div class="value-emoji" aria-hidden="true">📜</div>
+        <div class="value-title">Regulation as Foundation</div>
+        <div class="value-desc">We don't navigate around Pakistan's financial regulations — we build because of them. SBP's framework is our foundation, not our obstacle.</div>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <div class="value-emoji" aria-hidden="true">🇵🇰</div>
+        <div class="value-title">Built for Pakistan</div>
+        <div class="value-desc">Pactum is designed from the ground up for Pakistan's unique market — mobile-first, tuned to how Pakistanis actually transact.</div>
+      </div>
+      <div class="value-card reveal reveal-delay-3">
+        <div class="value-emoji" aria-hidden="true">🔍</div>
+        <div class="value-title">Radical Transparency</div>
+        <div class="value-desc">No hidden fees, no surprise charges, no opaque processes. You always know exactly where your money is and what's happening.</div>
+      </div>
+      <div class="value-card reveal reveal-delay-4">
+        <div class="value-emoji" aria-hidden="true">🌱</div>
+        <div class="value-title">Infrastructure Thinking</div>
+        <div class="value-desc">We don't just want to be an app. We want to be the trust layer that enables an entire generation of Pakistani digital businesses.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ══════════════════════════════════════════════
+     CONTACT THE FOUNDER
+══════════════════════════════════════════════ -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="grid-2" style="gap:64px;align-items:flex-start;">
+
+      <div class="reveal-left">
+        <div class="sh-eyebrow t-label mb-3">Get in Touch</div>
+        <h2 class="t-h1" style="margin-bottom:20px;">Talk to the <em class="italic grad-gold">Founder.</em></h2>
+        <p class="t-body-lg" style="margin-bottom:36px;">Investor? Co-founder? Potential partner? Early user? Reach out directly — Pactum is early enough that every conversation matters.</p>
+
+        <div class="contact-grid">
+          <a href="https://pk.linkedin.com/in/muhammad-ayan-khan-72803a338" target="_blank" rel="noopener" class="contact-item">
+            <div class="ci-icon" aria-hidden="true">💼</div>
+            <div>
+              <div class="ci-label">LinkedIn</div>
+              <div class="ci-value">Muhammad Ayan Khan</div>
+            </div>
+          </a>
+          <a href="https://www.instagram.com/stupid._soul/" target="_blank" rel="noopener" class="contact-item">
+            <div class="ci-icon" aria-hidden="true">📷</div>
+            <div>
+              <div class="ci-label">Instagram</div>
+              <div class="ci-value">@stupid._soul</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/company/pactum-escrow" target="_blank" rel="noopener" class="contact-item">
+            <div class="ci-icon" aria-hidden="true">⚖️</div>
+            <div>
+              <div class="ci-label">Pactum LinkedIn</div>
+              <div class="ci-value">Pactum Escrow</div>
+            </div>
+          </a>
+          <a href="https://www.facebook.com/MAK111111/" target="_blank" rel="noopener" class="contact-item">
+            <div class="ci-icon" aria-hidden="true">📘</div>
+            <div>
+              <div class="ci-label">Facebook</div>
+              <div class="ci-value">MAK111111</div>
+            </div>
+          </a>
+          <a href="https://mak0315.github.io/MUHAMMAD-AYAN-KHAN-/" target="_blank" rel="noopener" class="contact-item">
+            <div class="ci-icon" aria-hidden="true">🌐</div>
+            <div>
+              <div class="ci-label">Portfolio</div>
+              <div class="ci-value">mak0315.github.io</div>
+            </div>
+          </a>
+          <a href="https://www.fiverr.com/muhammadayan311" target="_blank" rel="noopener" class="contact-item">
+            <div class="ci-icon" aria-hidden="true">🟢</div>
+            <div>
+              <div class="ci-label">Fiverr</div>
+              <div class="ci-value">muhammadayan311</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <div class="card card-pad" style="border-color:rgba(255,255,255,0.07);">
+          <div class="sh-eyebrow t-label mb-4">Send a Message</div>
+          <form data-form="contact">
+            <div class="form-group">
+              <label class="form-label" for="name">Your Name</label>
+              <input id="name" type="text" class="form-input" placeholder="Ahmed Khan" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email</label>
+              <input id="email" type="email" class="form-input" placeholder="ahmed@example.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="role">I am a...</label>
+              <select id="role" class="form-input">
+                <option value="">Select your role</option>
+                <option value="investor">Investor / VC</option>
+                <option value="cofounder">Potential Co-Founder</option>
+                <option value="partner">Business Partner</option>
+                <option value="user">Early User</option>
+                <option value="press">Press / Media</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="msg">Message</label>
+              <textarea id="msg" class="form-input" placeholder="Tell me what you have in mind..." rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-full" style="justify-content:center;">Send Message →</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-wrap">
+          <a href="index.html" class="nav-logo">
+            <div class="nav-logo-mark" aria-hidden="true">P</div>
+            <span class="nav-logo-text">Pactum</span>
+          </a>
+        </div>
+        <p class="footer-tagline">Pakistan's first dedicated escrow platform. Making trust the foundation of every digital transaction.</p>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/pactum-escrow" target="_blank" rel="noopener" class="footer-social-link" aria-label="LinkedIn">in</a>
+          <a href="https://www.instagram.com/stupid._soul/" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram">ig</a>
+          <a href="https://www.facebook.com/MAK111111/" target="_blank" rel="noopener" class="footer-social-link" aria-label="Facebook">fb</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Product</div>
+        <nav class="footer-links">
+          <a href="index.html#how">How It Works</a>
+          <a href="index.html#features">Features</a>
+          <a href="index.html#markets">Use Cases</a>
+          <a href="index.html#waitlist">Join Waitlist</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <nav class="footer-links">
+          <a href="about.html">About</a>
+          <a href="about.html#founder">Founder</a>
+          <a href="index.html#roadmap">Roadmap</a>
+          <a href="https://www.linkedin.com/company/pactum-escrow" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <nav class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Escrow Agreement</a>
+          <a href="#">SBP Compliance</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Pactum Escrow (Pvt.) Ltd. — Abbottabad, Pakistan. All rights reserved.</p>
+      <p>Built on SBP EMI Regulations 2023 · Pending SBP Sandbox Approval</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

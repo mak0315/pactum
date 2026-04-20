@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pactum Escrow — Secure Payments. Trusted Transactions.</title>
+  <meta name="description" content="Pakistan's first dedicated escrow platform. Pactum holds your payment securely until both sides of a deal are satisfied — protecting buyers and sellers in every transaction." />
+  <meta name="keywords" content="escrow Pakistan, secure payments, online fraud protection, Pakistan fintech, buyer protection, seller protection" />
+  <meta property="og:title" content="Pactum — Trust is the Transaction" />
+  <meta property="og:description" content="Pakistan's first escrow platform. Pay with confidence. Deliver with assurance." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ── TOAST ─────────────────────────────────── -->
+<div class="toast-success" id="toast">
+  <div class="toast-success-icon">✓</div>
+  <span class="toast-msg">Success!</span>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════ -->
+<nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+  <div class="wrap">
+    <div class="nav-inner">
+
+      <a href="index.html" class="nav-logo" aria-label="Pactum home">
+        <div class="nav-logo-mark" aria-hidden="true">P</div>
+        <span class="nav-logo-text">Pactum</span>
+      </a>
+
+      <div class="nav-links" role="menubar">
+        <a href="#why"      role="menuitem">Why Pactum</a>
+        <a href="#how"      role="menuitem">How It Works</a>
+        <a href="#markets"  role="menuitem">Markets</a>
+        <a href="#roadmap"  role="menuitem">Roadmap</a>
+        <a href="about.html" role="menuitem">About</a>
+      </div>
+
+      <div class="nav-right">
+        <a href="#waitlist" class="btn btn-primary btn-sm">Join Waitlist</a>
+        <button class="nav-hamburger" id="burger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<nav class="nav-drawer" id="drawer" aria-label="Mobile navigation">
+  <button id="drawerClose" aria-label="Close menu" style="position:absolute;top:22px;right:22px;font-size:1.6rem;color:var(--text-2);line-height:1;background:none;border:none;cursor:pointer;">×</button>
+  <a href="#why">Why Pactum</a>
+  <a href="#how">How It Works</a>
+  <a href="#markets">Markets</a>
+  <a href="#roadmap">Roadmap</a>
+  <a href="about.html">About</a>
+  <a href="#waitlist" class="nav-drawer-cta btn btn-primary">Join Waitlist</a>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-canvas" aria-hidden="true"></div>
+
+  <div class="wrap" style="width:100%;">
+    <div class="grid-2" style="align-items:center; gap: 64px;">
+
+      <!-- Left: Copy -->
+      <div class="hero-content">
+
+        <div class="hero-eyebrow anim-fade-in anim-d1">
+          <div class="hero-eyebrow-dot"></div>
+          <span>Pakistan's First Escrow Platform</span>
+        </div>
+
+        <h1 class="t-display hero-title anim-fade-up anim-d2">
+          Trust is<br><em>the</em> Transaction.
+        </h1>
+
+        <p class="t-body-lg hero-sub anim-fade-up anim-d3">
+          Pactum holds your payment securely until both sides of a deal are satisfied.
+          No more scams. No more broken promises. Built for
+          <span id="typewriter" style="color:var(--teal);font-weight:600;">Buyers.</span>
+        </p>
+
+        <div class="hero-ctas anim-fade-up anim-d4">
+          <a href="#waitlist" class="btn btn-primary btn-lg btn-icon">
+            Join the Waitlist
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#how" class="btn btn-outline btn-lg">See How It Works</a>
+        </div>
+
+        <div class="hero-trust anim-fade-up anim-d5">
+          <div class="hero-trust-item">
+            <div class="check-icon" aria-hidden="true">✓</div>
+            SBP Regulatory Framework
+          </div>
+          <div class="hero-trust-item">
+            <div class="check-icon" aria-hidden="true">✓</div>
+            Segregated Trust Accounts
+          </div>
+          <div class="hero-trust-item">
+            <div class="check-icon" aria-hidden="true">✓</div>
+            Bank-Grade Security
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: Escrow Widget -->
+      <div class="escrow-widget anim-fade-in anim-d4" style="position:relative;">
+
+        <!-- Floating badges -->
+        <div class="ew-badge ew-badge-1">
+          <div class="ew-badge-dot"></div>
+          PKR 45,000 secured
+        </div>
+
+        <!-- Main card -->
+        <div class="ew-card">
+
+          <div class="ew-header">
+            <span class="ew-title">Escrow Transaction #4821</span>
+            <div class="ew-status">
+              <div class="ew-status-dot"></div>
+              In Progress
+            </div>
+          </div>
+
+          <div class="ew-amount">PKR 85,000</div>
+          <div class="ew-amount-label">Held securely by Pactum</div>
+
+          <div class="ew-parties">
+            <div class="ew-party">
+              <div class="ew-party-emoji">👤</div>
+              <div class="ew-party-role">Buyer</div>
+              <div class="ew-party-name">Ahmed, Lahore</div>
+            </div>
+            <div class="ew-arrow-wrap">⇄</div>
+            <div class="ew-party">
+              <div class="ew-party-emoji">🏪</div>
+              <div class="ew-party-role">Seller</div>
+              <div class="ew-party-name">Sara's Boutique</div>
+            </div>
+          </div>
+
+          <div class="ew-progress-wrap">
+            <div class="ew-progress-top">
+              <span>Delivery progress</span>
+              <span>In Transit</span>
+            </div>
+            <div class="ew-bar">
+              <div class="ew-bar-fill"></div>
+            </div>
+          </div>
+
+          <button class="ew-action-btn">Release Payment on Delivery</button>
+
+        </div><!-- /ew-card -->
+
+        <!-- Floating badge 2 -->
+        <div class="ew-badge ew-badge-2">
+          <div class="ew-badge-dot" style="background:var(--gold);"></div>
+          <span>Dispute resolved ·&nbsp;</span><span style="color:var(--success);">24h</span>
+        </div>
+
+      </div><!-- /escrow-widget -->
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     STATS STRIP
+══════════════════════════════════════════════ -->
+<div class="stats-strip">
+  <div class="wrap">
+    <div class="stats-strip-grid">
+
+      <div class="stat-item reveal">
+        <div class="stat-num">
+          <span data-count="9.1" data-suffix="B">—</span>
+        </div>
+        <div class="stat-label">Digital transactions in Pakistan FY2025</div>
+      </div>
+
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-num">
+          <span data-count="88" data-suffix="%">—</span>
+        </div>
+        <div class="stat-label">Of retail payments are now digital in Pakistan</div>
+      </div>
+
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-num">
+          <span data-count="3" data-suffix="M+">—</span>
+        </div>
+        <div class="stat-label">Pakistani freelancers needing payment protection</div>
+      </div>
+
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-num" style="color:var(--danger);">0</div>
+        <div class="stat-label">Dedicated escrow platforms in Pakistan — before Pactum</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     WHY PACTUM — THE PROBLEM
+══════════════════════════════════════════════ -->
+<section class="section" id="why">
+  <div class="wrap">
+
+    <div class="grid-2" style="gap:72px; align-items:flex-start;">
+
+      <!-- Problems -->
+      <div>
+        <div class="sh reveal-left">
+          <div class="sh-eyebrow t-label">The Problem</div>
+          <h2 class="t-h1 sh-title">Pakistan's Commerce Has a <em class="italic grad-gold">Trust Gap.</em></h2>
+          <p class="t-body-lg sh-desc">Online commerce is growing faster than ever — but so is fraud. Buyers lose money to scams. Sellers deliver without guaranteed payment. There's no neutral party protecting either side.</p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="problem-card reveal reveal-delay-1">
+            <div class="problem-icon">😱</div>
+            <div>
+              <div class="problem-title">Social Commerce Fraud</div>
+              <div class="problem-desc">Thousands of buyers on Instagram and Facebook send money to sellers who disappear. No protection, no recourse, no refund. Daily losses in the crores.</div>
+            </div>
+          </div>
+
+          <div class="problem-card reveal reveal-delay-2">
+            <div class="problem-icon">💼</div>
+            <div>
+              <div class="problem-title">Freelancers Left Unpaid</div>
+              <div class="problem-desc">Pakistani developers and designers complete months of work for local clients — then get ghosted. No milestone protection, no held funds, no fair resolution.</div>
+            </div>
+          </div>
+
+          <div class="problem-card reveal reveal-delay-3">
+            <div class="problem-icon">🏠</div>
+            <div>
+              <div class="problem-title">No Pakistani Airbnb. No Pakistani Fiverr.</div>
+              <div class="problem-desc">Rental and service marketplaces can't exist at scale without escrow. That's why they haven't been built. Pactum changes the equation entirely.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Solution -->
+      <div class="reveal-right" style="padding-top:4px;">
+        <div class="solution-highlight">
+          <div class="t-label mb-3">The Solution</div>
+          <h3 class="t-h2" style="margin-bottom:16px;">Pactum is your trusted <em class="italic gold">financial referee</em></h3>
+          <p class="t-body" style="margin-bottom:0;">Instead of sending money directly to a stranger, you deposit it with Pactum. Funds sit safely — inaccessible to either party — until agreed conditions are met. Then payment releases instantly.</p>
+
+          <div class="solution-list">
+            <div class="solution-item">
+              <div class="solution-check">✓</div>
+              <div class="solution-text"><strong>Funds locked</strong> until delivery is confirmed by the buyer</div>
+            </div>
+            <div class="solution-item">
+              <div class="solution-check">✓</div>
+              <div class="solution-text"><strong>Fair dispute resolution</strong> — evidence-based, 48-hour decisions</div>
+            </div>
+            <div class="solution-item">
+              <div class="solution-check">✓</div>
+              <div class="solution-text"><strong>Milestone payments</strong> for projects, services, and contracts</div>
+            </div>
+            <div class="solution-item">
+              <div class="solution-check">✓</div>
+              <div class="solution-text"><strong>Real-time tracking</strong> — both parties always know where funds are</div>
+            </div>
+            <div class="solution-item">
+              <div class="solution-check">✓</div>
+              <div class="solution-text"><strong>Fully segregated</strong> trust accounts — your money stays yours</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pull-quote mt-4">
+          <p>"No matter how fast Pakistani e-commerce grows, it will always be limited by the amount of trust in the system. Pactum is the trust."</p>
+          <cite>— Muhammad Ayan Khan, Founder</cite>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     HOW IT WORKS
+══════════════════════════════════════════════ -->
+<section class="section" id="how" style="background:var(--bg-1);">
+  <div class="wrap">
+
+    <div class="sh center reveal">
+      <div class="sh-eyebrow t-label">How It Works</div>
+      <h2 class="t-h1 sh-title" style="margin:0 auto 12px;">Simple. Transparent. <em class="italic grad-gold">Secure.</em></h2>
+      <p class="t-body-lg sh-desc" style="margin:0 auto;">Every Pactum transaction follows a clear, 5-step process. Both sides always know exactly where their money is.</p>
+    </div>
+
+    <!-- Steps -->
+    <div class="steps-grid mb-4">
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num">01</div>
+        <div>
+          <div class="step-title">Agree on Terms</div>
+          <div class="step-desc">Buyer and seller agree on price, delivery conditions, and timeline via the Pactum platform.</div>
+        </div>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num">02</div>
+        <div>
+          <div class="step-title">Buyer Deposits Funds</div>
+          <div class="step-desc">Payment goes to Pactum's secure escrow — inaccessible to either party until conditions are met.</div>
+        </div>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-num">03</div>
+        <div>
+          <div class="step-title">Seller Delivers</div>
+          <div class="step-desc">With payment secured, the seller delivers the product or service with full confidence of receiving payment.</div>
+        </div>
+      </div>
+      <div class="step reveal reveal-delay-4">
+        <div class="step-num">04</div>
+        <div>
+          <div class="step-title">Buyer Confirms</div>
+          <div class="step-desc">Buyer confirms delivery is satisfactory. Pactum instantly releases payment to the seller.</div>
+        </div>
+      </div>
+      <div class="step reveal reveal-delay-5">
+        <div class="step-num">⚖</div>
+        <div>
+          <div class="step-title">Dispute? We Mediate.</div>
+          <div class="step-desc">If something goes wrong, both parties submit evidence. Pactum reviews and makes a fair, binding decision.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="reveal">
+      <h3 class="t-h3 text-center" style="margin-bottom:32px;">Pactum vs. The Alternatives</h3>
+      <div class="comparison-wrap">
+        <table class="comparison-table" role="table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="pactum-col">✦ Pactum</th>
+              <th>Bank Transfer</th>
+              <th>Cash</th>
+              <th>JazzCash / EasyPaisa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Funds held until delivery</td>
+              <td class="pactum-col ico-yes">✓</td>
+              <td class="ico-no">✗</td>
+              <td class="ico-no">✗</td>
+              <td class="ico-no">✗</td>
+            </tr>
+            <tr>
+              <td>Buyer fraud protection</td>
+              <td class="pactum-col ico-yes">✓</td>
+              <td class="ico-no">✗</td>
+              <td class="ico-no">✗</td>
+              <td class="ico-no">✗</td>
+            </tr>
+            <tr>
+              <td>Seller guaranteed payment</td>
+              <td class="pactum-col ico-yes">✓</td>
+              <td class="ico-no">✗</td>
+              <td class="ico-no">✗</td>
+              <td class="ico-no">✗</td>
+            </tr>
+            <tr>
+              <td>Dispute resolution</td>
+              <td class="pactum-col ico-yes">✓</td>
+              <td class="ico-no">✗</td>
+              <td class="ico-no">✗</td>
+              <td class="ico-no">✗</td>
+            </tr>
+            <tr>
+              <td>Milestone payments</td>
+              <td class="pactum-col ico-yes">✓</td>
+              <td class="ico-no">✗</td>
+              <td class="ico-no">✗</td>
+              <td class="ico-no">✗</td>
+            </tr>
+            <tr>
+              <td>Real-time tracking</td>
+              <td class="pactum-col ico-yes">✓</td>
+              <td class="ico-part">~</td>
+              <td class="ico-no">✗</td>
+              <td class="ico-part">~</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FEATURES
+══════════════════════════════════════════════ -->
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="sh center reveal">
+      <div class="sh-eyebrow t-label">Core Features</div>
+      <h2 class="t-h1 sh-title" style="margin:0 auto 12px;">Everything Trust <em class="italic grad-gold">Requires.</em></h2>
+    </div>
+    <div class="grid-3">
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon-wrap fi-gold" aria-hidden="true">🔒</div>
+        <div class="feature-title">Secure Escrow Vault</div>
+        <div class="feature-desc">Funds held in fully segregated trust accounts at SBP-licensed banks — inaccessible until all agreed conditions are met.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon-wrap fi-teal" aria-hidden="true">🛡️</div>
+        <div class="feature-title">Buyer Protection</div>
+        <div class="feature-desc">Never lose money to a scam again. Your payment is safe with Pactum until you confirm you've received exactly what was promised.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon-wrap fi-gold" aria-hidden="true">✅</div>
+        <div class="feature-title">Seller Assurance</div>
+        <div class="feature-desc">Know the buyer's payment is secured before you ship a single item or write a single line of code. Zero payment uncertainty.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon-wrap fi-teal" aria-hidden="true">⚖️</div>
+        <div class="feature-title">Dispute Resolution</div>
+        <div class="feature-desc">Disagreement? Both parties submit evidence. Our trained mediators review the case and deliver a fair decision within 48 hours.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon-wrap fi-gold" aria-hidden="true">📊</div>
+        <div class="feature-title">Real-Time Tracking</div>
+        <div class="feature-desc">Every transaction stage visible in real time — deposit confirmation, delivery updates, and fund release. Full transparency always.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-4">
+        <div class="feature-icon-wrap fi-teal" aria-hidden="true">🔌</div>
+        <div class="feature-title">Developer API</div>
+        <div class="feature-desc">Building a marketplace? Integrate Pactum's escrow engine via API. Power the next generation of Pakistani digital platforms.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     MARKETS WE SERVE
+══════════════════════════════════════════════ -->
+<section class="section" id="markets" style="background:var(--bg-1);">
+  <div class="wrap">
+    <div class="grid-2" style="gap:80px; align-items:flex-start;">
+
+      <div>
+        <div class="sh reveal-left">
+          <div class="sh-eyebrow t-label">Who We Serve</div>
+          <h2 class="t-h1 sh-title">Built for Every Corner of <em class="italic grad-gold">Pakistan.</em></h2>
+          <p class="t-body-lg sh-desc">Wherever trust is needed in a transaction, Pactum belongs — across industries, deal sizes, and use cases.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="market-item reveal reveal-delay-1">
+            <div class="market-emoji" aria-hidden="true">📱</div>
+            <div>
+              <div class="market-title">Social Commerce</div>
+              <div class="market-desc">Instagram & Facebook sellers — buyer and seller protected from fraud</div>
+            </div>
+            <div class="market-arrow" aria-hidden="true">→</div>
+          </div>
+          <div class="market-item reveal reveal-delay-2">
+            <div class="market-emoji" aria-hidden="true">💻</div>
+            <div>
+              <div class="market-title">Freelance & Digital Services</div>
+              <div class="market-desc">Developers, designers, writers — milestone payments, full protection</div>
+            </div>
+            <div class="market-arrow" aria-hidden="true">→</div>
+          </div>
+          <div class="market-item reveal reveal-delay-3">
+            <div class="market-emoji" aria-hidden="true">🏠</div>
+            <div>
+              <div class="market-title">Rentals & Property</div>
+              <div class="market-desc">Security deposits, advance rent — held safely until handover</div>
+            </div>
+            <div class="market-arrow" aria-hidden="true">→</div>
+          </div>
+          <div class="market-item reveal reveal-delay-4">
+            <div class="market-emoji" aria-hidden="true">🚗</div>
+            <div>
+              <div class="market-title">High-Value Purchases</div>
+              <div class="market-desc">Cars, electronics, luxury goods — too expensive to risk</div>
+            </div>
+            <div class="market-arrow" aria-hidden="true">→</div>
+          </div>
+          <div class="market-item reveal reveal-delay-5">
+            <div class="market-emoji" aria-hidden="true">🛒</div>
+            <div>
+              <div class="market-title">Online Marketplaces</div>
+              <div class="market-desc">C2C transactions — OLX, WhatsApp commerce, classified ads</div>
+            </div>
+            <div class="market-arrow" aria-hidden="true">→</div>
+          </div>
+          <div class="market-item reveal reveal-delay-5">
+            <div class="market-emoji" aria-hidden="true">📄</div>
+            <div>
+              <div class="market-title">Service Agreements</div>
+              <div class="market-desc">Construction, events, agencies — pay on milestone completion</div>
+            </div>
+            <div class="market-arrow" aria-hidden="true">→</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-right" style="padding-top:4px;">
+        <div class="pull-quote mb-4">
+          <p>"I sent PKR 40,000 to a seller on Facebook. He blocked me after I paid. Pactum would have held that money until I received my order. That's what Pakistan needs."</p>
+          <cite>— A common story, repeated daily across Pakistan</cite>
+        </div>
+
+        <div class="card card-pad" style="border-color:var(--gold-border);background:linear-gradient(135deg,rgba(200,168,75,0.04),var(--bg-1));">
+          <h3 class="t-h3" style="margin-bottom:14px;">The Marketplace Effect</h3>
+          <p class="t-body" style="margin-bottom:20px;">Pactum doesn't just protect transactions — it <strong style="color:var(--text-1);">enables entirely new markets</strong> that couldn't exist without a trust layer.</p>
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <div class="solution-item">
+              <div class="solution-check" style="background:var(--gold-muted);border-color:var(--gold-border);color:var(--gold);">→</div>
+              <div class="solution-text">Pakistan's Airbnb — impossible without escrow for deposits</div>
+            </div>
+            <div class="solution-item">
+              <div class="solution-check" style="background:var(--gold-muted);border-color:var(--gold-border);color:var(--gold);">→</div>
+              <div class="solution-text">Pakistan's Fiverr — needs milestone payment protection</div>
+            </div>
+            <div class="solution-item">
+              <div class="solution-check" style="background:var(--gold-muted);border-color:var(--gold-border);color:var(--gold);">→</div>
+              <div class="solution-text">Pakistan's TaskRabbit — requires service delivery verification</div>
+            </div>
+            <div class="solution-item">
+              <div class="solution-check" style="background:var(--gold-muted);border-color:var(--gold-border);color:var(--gold);">→</div>
+              <div class="solution-text">All of them can be powered by Pactum's API</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <div class="badge badge-gold badge-dot live">Pactum: The Trust Infrastructure Pakistan Was Missing</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     ROADMAP
+══════════════════════════════════════════════ -->
+<section class="section" id="roadmap">
+  <div class="wrap">
+    <div class="sh center reveal">
+      <div class="sh-eyebrow t-label">Our Journey</div>
+      <h2 class="t-h1 sh-title" style="margin:0 auto 12px;">Built for the <em class="italic grad-gold">Long Game.</em></h2>
+      <p class="t-body-lg sh-desc" style="margin:0 auto;">We're building Pakistan's financial trust infrastructure one phase at a time — regulated, transparent, and relentless.</p>
+    </div>
+
+    <div class="roadmap-cards">
+      <div class="roadmap-card current">
+        <div class="rm-phase">Phase 01</div>
+        <div class="rm-period">2025 — Q1 2026</div>
+        <div class="rm-title">Foundation &amp; Validation</div>
+        <div class="rm-list">
+          <div class="rm-item">SECP company registration</div>
+          <div class="rm-item">SBP Sandbox application</div>
+          <div class="rm-item">MVP development</div>
+          <div class="rm-item">First 100 beta users</div>
+          <div class="rm-item">Accelerator partnerships</div>
+        </div>
+        <div class="rm-badge">
+          <div class="badge badge-gold badge-dot live">Active Now</div>
+        </div>
+      </div>
+
+      <div class="roadmap-card">
+        <div class="rm-phase">Phase 02</div>
+        <div class="rm-period">Q2 – Q4 2026</div>
+        <div class="rm-title">Sandbox Launch</div>
+        <div class="rm-list">
+          <div class="rm-item">Live under SBP sandbox</div>
+          <div class="rm-item">1,000 active users</div>
+          <div class="rm-item">PKR 10M+ in volume</div>
+          <div class="rm-item">KYC &amp; AML systems live</div>
+          <div class="rm-item">Pre-seed fundraise</div>
+        </div>
+      </div>
+
+      <div class="roadmap-card">
+        <div class="rm-phase">Phase 03</div>
+        <div class="rm-period">2027</div>
+        <div class="rm-title">Full EMI License</div>
+        <div class="rm-list">
+          <div class="rm-item">SBP EMI license granted</div>
+          <div class="rm-item">Series A fundraise</div>
+          <div class="rm-item">50,000+ users</div>
+          <div class="rm-item">B2B API launch</div>
+          <div class="rm-item">Marketplace partnerships</div>
+        </div>
+      </div>
+
+      <div class="roadmap-card">
+        <div class="rm-phase">Phase 04</div>
+        <div class="rm-period">2028 — Beyond</div>
+        <div class="rm-title">Pakistan's Trust Layer</div>
+        <div class="rm-list">
+          <div class="rm-item">200,000+ monthly users</div>
+          <div class="rm-item">Power 10+ marketplaces</div>
+          <div class="rm-item">PKR 9B+ annual volume</div>
+          <div class="rm-item">Regional expansion</div>
+          <div class="rm-item">Pakistan's PayPal moment</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal mt-5">
+      <div class="card card-pad" style="border-color:rgba(255,255,255,0.07);">
+        <div class="grid-2" style="gap:40px;align-items:center;">
+          <div>
+            <div class="t-label mb-2">Regulatory Foundation</div>
+            <p class="t-body">SBP's June 2023 EMI Regulations explicitly authorize escrow services for domestic e-commerce. We're not navigating around regulation — we're building because of it.</p>
+          </div>
+          <div>
+            <div class="t-label mb-2">Compliance First</div>
+            <p class="t-body">KYC via NADRA Verisys. AML/CFT monitoring. Segregated trust accounts. Data hosted in Pakistan. PCI-DSS compliant. We build this right — because trust is the product.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FOUNDER
+══════════════════════════════════════════════ -->
+<section class="section" id="founder" style="background:var(--bg-1);">
+  <div class="wrap">
+    <div class="sh center reveal">
+      <div class="sh-eyebrow t-label">The Founder</div>
+      <h2 class="t-h1 sh-title" style="margin:0 auto 12px;">Meet the <em class="italic grad-gold">Mind</em> Behind Pactum.</h2>
+    </div>
+
+    <div class="grid-2" style="gap:64px;">
+
+      <div class="founder-block reveal-left">
+        <div class="founder-photo" aria-label="Founder photo">
+          <img src="images/image ceo.jpg" alt="">
+        </div>
+        <div class="founder-body">
+          <div class="founder-name">Muhammad Ayan Khan</div>
+          <span class="founder-role">Founder &amp; CEO · Pactum Escrow</span>
+          <p class="founder-bio">Based in Abbottabad, Pakistan — Ayan is a builder, creator, and entrepreneur whose diverse background gives Pactum its unique edge. From managing Airbnb properties in Islamabad to serving as a Security Officer in Qatar, he has lived the exact trust problems that Pactum solves.</p>
+          <div class="founder-micro">
+            <div>
+              <div class="fmicro-val">15K+</div>
+              <div class="fmicro-lbl">Instagram</div>
+            </div>
+            <div>
+              <div class="fmicro-val">2</div>
+              <div class="fmicro-lbl">Startups</div>
+            </div>
+            <div>
+              <div class="fmicro-val">1</div>
+              <div class="fmicro-lbl">Published Book</div>
+            </div>
+          </div>
+          <div class="founder-links">
+            <a href="https://mak0315.github.io/MUHAMMAD-AYAN-KHAN-/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Portfolio →</a>
+            <a href="https://pk.linkedin.com/in/muhammad-ayan-khan-72803a338" target="_blank" rel="noopener" class="btn btn-outline btn-sm">LinkedIn</a>
+            <a href="about.html" class="btn btn-ghost btn-sm">Full Story</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-right" style="display:flex;flex-direction:column;gap:12px;padding-top:4px;">
+
+        <div class="pull-quote mb-3">
+          <p>"I've managed Airbnb properties, freelanced globally, and seen firsthand how lack of payment protection breaks deals and destroys trust. Pactum exists because I've lived the problem."</p>
+          <cite>— Muhammad Ayan Khan</cite>
+        </div>
+
+        <div class="founder-detail-item">
+          <div class="fdi-icon" aria-hidden="true">🛡️</div>
+          <div>
+            <div class="fdi-title">Former Security Officer — Doha, Qatar</div>
+            <div class="fdi-sub">Golden Eagle Security · International discipline &amp; operations</div>
+          </div>
+        </div>
+        <div class="founder-detail-item">
+          <div class="fdi-icon" aria-hidden="true">🏠</div>
+          <div>
+            <div class="fdi-title">Airbnb Host &amp; Co-Host — Islamabad</div>
+            <div class="fdi-sub">Managing short-term rentals · The exact market Pactum enables</div>
+          </div>
+        </div>
+        <div class="founder-detail-item">
+          <div class="fdi-icon" aria-hidden="true">✍️</div>
+          <div>
+            <div class="fdi-title">Published Author — "Hope That Never Ends"</div>
+            <div class="fdi-sub">Available on Amazon globally · Debut motivational book</div>
+          </div>
+        </div>
+        <div class="founder-detail-item">
+          <div class="fdi-icon" aria-hidden="true">📸</div>
+          <div>
+            <div class="fdi-title">Photographer &amp; Content Creator</div>
+            <div class="fdi-sub">15K+ Instagram following · Portraits, landscapes, street</div>
+          </div>
+        </div>
+        <div class="founder-detail-item">
+          <div class="fdi-icon" aria-hidden="true">🚀</div>
+          <div>
+            <div class="fdi-title">Serial Entrepreneur</div>
+            <div class="fdi-sub">Pactum Escrow &amp; Kor Da · Building Pakistan's digital future</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════════ -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="grid-2" style="gap:80px;align-items:flex-start;">
+
+      <div class="reveal-left">
+        <div class="sh-eyebrow t-label mb-3">FAQ</div>
+        <h2 class="t-h1" style="margin-bottom:16px;">Questions <em class="italic grad-gold">Answered.</em></h2>
+        <p class="t-body">Everything you need to know about how Pactum protects your transactions.</p>
+
+        <div class="mt-4">
+          <a href="about.html" class="btn btn-outline btn-icon">More About Us <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <div class="faq-item">
+          <button class="faq-trigger">
+            What is escrow and how does Pactum use it?
+            <div class="faq-trigger-icon" aria-hidden="true">+</div>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Escrow is a financial arrangement where a neutral third party holds funds on behalf of two parties in a transaction. Pactum acts as that neutral party — holding your payment securely until the agreed terms are met, then releasing it to the seller. Neither side can access the funds until conditions are fulfilled.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger">
+            Is Pactum legal in Pakistan?
+            <div class="faq-trigger-icon" aria-hidden="true">+</div>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes. SBP's revised EMI Regulations (June 2023) explicitly authorize "Escrow Services for domestic e-commerce transactions" as a permitted service category. Pactum is being built in full compliance with SBP and SECP regulations, with our Regulatory Sandbox application underway.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger">
+            What happens if there's a dispute?
+            <div class="faq-trigger-icon" aria-hidden="true">+</div>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Both parties can raise a dispute through the Pactum platform. Each side submits evidence — photos, messages, delivery proofs. Our trained mediators review the case and deliver a fair, binding decision within 48 hours. Funds are released accordingly.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger">
+            How much does Pactum charge?
+            <div class="faq-trigger-icon" aria-hidden="true">+</div>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Pactum charges approximately 1–2.5% per transaction, only when a deal completes successfully. During our beta period, early users get free transactions. Business plans for high-volume sellers and marketplace integrators will also be available.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger">
+            Where is my money actually held?
+            <div class="faq-trigger-icon" aria-hidden="true">+</div>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Your funds are held in fully segregated trust accounts at SBP-licensed banks within Pakistan — completely separate from Pactum's operating funds. This is a core regulatory requirement. Your money cannot be used by Pactum for any purpose other than the escrow transaction.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger">
+            When will Pactum launch?
+            <div class="faq-trigger-icon" aria-hidden="true">+</div>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">We're in the pre-launch phase, building our MVP and preparing our SBP Regulatory Sandbox application. Join our waitlist to be among the first users and help shape the product. We expect our limited beta to begin in 2026.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     WAITLIST CTA
+══════════════════════════════════════════════ -->
+<section class="section cta-section" id="waitlist">
+  <div class="wrap text-center">
+    <div class="reveal">
+      <div class="sh-eyebrow t-label mb-3" style="justify-content:center;">Early Access</div>
+      <h2 class="t-h1" style="margin-bottom:16px;">Be the First to <em class="italic grad-gold">Trust Pactum.</em></h2>
+      <p class="t-body-lg" style="max-width:480px;margin:0 auto 36px;">Join our waitlist and help us build Pakistan's most trusted payment platform. Early users get priority access, lower fees, and a seat at the table shaping the product.</p>
+
+      <form data-form="waitlist" style="max-width:480px;margin:0 auto 14px;">
+        <div class="waitlist-input-row">
+          <input type="email" class="form-input" placeholder="your@email.com" required aria-label="Email address" />
+          <button type="submit" class="btn btn-primary">Join Waitlist</button>
+        </div>
+      </form>
+      <p class="waitlist-note">No spam. No fees. Just early access. We respect your privacy.</p>
+
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:36px;flex-wrap:wrap;">
+        <a href="https://www.linkedin.com/company/pactum-escrow" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">LinkedIn</a>
+        <a href="about.html" class="btn btn-outline btn-sm">Meet the Founder</a>
+        <a href="https://mak0315.github.io/MUHAMMAD-AYAN-KHAN-/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Founder Portfolio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="wrap">
+    <div class="footer-grid">
+
+      <div>
+        <div class="footer-logo-wrap">
+          <a href="index.html" class="nav-logo">
+            <div class="nav-logo-mark" aria-hidden="true">P</div>
+            <span class="nav-logo-text">Pactum</span>
+          </a>
+        </div>
+        <p class="footer-tagline">Pakistan's first dedicated escrow platform. Making trust the foundation of every digital transaction.</p>
+        <div class="footer-social" aria-label="Social links">
+          <a href="https://www.linkedin.com/company/pactum-escrow" target="_blank" rel="noopener" class="footer-social-link" title="LinkedIn" aria-label="LinkedIn">in</a>
+          <a href="https://www.instagram.com/stupid._soul/" target="_blank" rel="noopener" class="footer-social-link" title="Instagram" aria-label="Instagram">ig</a>
+          <a href="https://www.facebook.com/MAK111111/" target="_blank" rel="noopener" class="footer-social-link" title="Facebook" aria-label="Facebook">fb</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Product</div>
+        <nav class="footer-links" aria-label="Product links">
+          <a href="#how">How It Works</a>
+          <a href="#features">Features</a>
+          <a href="#markets">Use Cases</a>
+          <a href="#waitlist">Join Waitlist</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Company</div>
+        <nav class="footer-links" aria-label="Company links">
+          <a href="about.html">About</a>
+          <a href="#founder">Founder</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="https://www.linkedin.com/company/pactum-escrow" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <nav class="footer-links" aria-label="Legal links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Escrow Agreement</a>
+          <a href="#">SBP Compliance</a>
+        </nav>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Pactum Escrow (Pvt.) Ltd. — Abbottabad, Pakistan. All rights reserved.</p>
+      <p>Built on SBP EMI Regulations 2023 · Pending SBP Sandbox Approval</p>
+    </div>
+
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
